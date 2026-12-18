@@ -1,64 +1,211 @@
 # Global Sales & Profitability Analysis
 
-**NIKHILSINGH RAJPUT** · Data Analyst Internship at Primeor Solutions · Excel, MySQL and Power BI
+**Author:** NIKHILSINGH RAJPUT  
+**Internship:** Data Analyst Intern at Primeor Solutions  
+**Tools:** Microsoft Excel | MySQL | Power BI  
+**Domain:** Retail & Business Analytics
 
-Which markets generated the most sales, and where did those sales translate into profit? I used a Kaggle retail dataset covering 2011–2014 to compare seven markets, three product categories and individual product lines.
+---
 
-**Tables stood out as the only subcategory with a net loss.** They recorded a loss of 64,113.45 even though Furniture, their parent category, earned 286,124.88 overall. A category-level report alone would hide that loss.
+## Project Overview
 
-## Results at a glance
+This project analyzes global retail sales and profitability across seven markets between 2011 and 2014.
 
-| Metric | Result |
+The analysis focuses on identifying revenue trends, evaluating product performance, understanding customer segments and discovering potential opportunities to improve profitability.
+
+The project was developed during my Data Analyst Internship at Primeor Solutions.
+
+## Dashboard
+
+[View Sales & Profitability Dashboard (PDF)](DASHBOARD/Sales_Dashboard.pdf)
+
+The redesigned static dashboard summarizes the key findings from the analysis across three sections.
+
+- Executive Overview
+- Sales Performance
+- Product & Customer Insights
+
+## Business Objectives
+
+- Analyze global sales and profitability trends.
+- Identify high-performing markets and regions.
+- Evaluate product and category performance.
+- Identify loss-making product subcategories.
+- Understand customer purchasing patterns.
+- Evaluate annual sales growth.
+
+## Tools & Technologies
+
+| Tool | Purpose |
+|---|---|
+| Microsoft Excel | Data cleaning and preparation |
+| MySQL | Data querying and business analysis |
+| Power BI | Original dashboard development and visualization |
+| Git & GitHub | Version control and documentation |
+
+## Dataset Overview
+
+| Metric | Value |
 |---|---:|
-| Sales | 12,635,222 |
-| Recorded profit | 1,467,497.61 |
-| Line items after removing exact duplicates | 51,271 |
-| Line items with negative profit | 12,538 of 51,257 with known profit (24.46%) |
+| Dataset Source | Kaggle |
+| Analysis Period | 2011–2014 |
+| Original Records | 51,325 |
+| Exact Duplicate Records Removed | 54 |
+| Cleaned Records | 51,271 |
+| Distinct Order IDs | 25,029 |
+| Markets | 7 |
+| Product Categories | 3 |
+| Product Subcategories | 17 |
 
-Amounts use the source dataset’s units. These figures were recalculated from the source CSV after removing exact duplicates. The workbook and dashboard may differ if they use other cleaning rules or filters.
+The dataset contains information about sales, profit, discounts, customers, products, geographical markets and shipping operations.
 
-## Where sales and profit diverged
+The original Kaggle listing and redistribution license remain unverified.
 
-| Product category | Sales | Recorded profit |
+## Key Performance Indicators
+
+| KPI | Result |
+|---|---:|
+| Total Sales | 12,635,222 |
+| Total Recorded Profit | 1,467,497.61 |
+| Average Discount | 14.29% |
+| Negative-Profit Line Items | 12,538 |
+| Negative-Profit Percentage | 24.46% |
+| Sales Growth in 2014 | 26.1% |
+
+## Project Workflow
+
+### 1. Data Cleaning and Preparation
+
+- Identified and removed exact duplicate records.
+- Examined missing values.
+- Reviewed date formats.
+- Prepared numerical fields for analysis.
+- Prepared the dataset for SQL analysis.
+
+### 2. SQL Analysis
+
+Business questions explored using MySQL include:
+
+- Top 10 profitable products
+- Top 10 customers by profit
+- Region-wise profitability
+- Category-wise average profit
+- Most profitable product category
+- Negative-profit line items
+- Monthly sales performance
+- Market-wise revenue analysis
+- Top-performing product subcategories
+- Shipping mode usage
+
+[View SQL Queries](SQL%20QUERIES/queries.sql)
+
+[View Database Setup](SQL%20QUERIES/setup.sql)
+
+### 3. Data Visualization
+
+The original Power BI dashboard was developed to explore sales, profitability, customer segments and product performance.
+
+The published PDF provides a redesigned visual summary of these findings.
+
+## Key Business Insights
+
+### 1. Market Performance
+
+APAC generated the highest sales, followed by the EU and US markets.
+
+| Market | Total Sales |
+|---|---:|
+| APAC | 3,581,785 |
+| EU | 2,937,166 |
+| US | 2,297,022 |
+| LATAM | 2,163,919 |
+
+### 2. Category Performance
+
+| Category | Sales | Recorded Profit |
 |---|---:|---:|
 | Technology | 4,742,975 | 663,200.15 |
 | Furniture | 4,105,771 | 286,124.88 |
 | Office Supplies | 3,786,476 | 518,172.58 |
 
-Technology led both measures. Furniture outsold Office Supplies but earned about 232,048 less profit. By market, APAC led sales at 3,581,785, followed by the EU at 2,937,166.
+Technology generated the highest sales and profit.
 
-**Recommended next step** — Break down Tables by market and discount range. Compare profit and shipping costs for similar products within each market before changing pricing or shipping policies. The totals alone cannot explain the loss.
+Furniture generated higher sales than Office Supplies but recorded significantly lower profit.
 
-## Project files
+### 3. Profitability Analysis
 
-| Resource | What to look for |
+- Tables recorded a net loss of 64,113.45.
+- Copiers generated the highest recorded profit among product subcategories.
+- 24.46% of line items with known profit recorded a loss.
+- The Consumer segment contributed approximately 51% of recorded profit.
+
+### 4. Annual Sales Growth
+
+| Year | Total Sales | YoY Growth |
+|---|---:|---:|
+| 2011 | 2,259,569 | — |
+| 2012 | 2,677,479 | 18.5% |
+| 2013 | 3,404,254 | 27.1% |
+| 2014 | 4,293,920 | 26.1% |
+
+Annual sales increased throughout the four-year analysis period.
+
+## Business Recommendations
+
+- Investigate pricing and discount strategies for Tables.
+- Evaluate shipping costs across low-profit product categories.
+- Review opportunities to expand profitable Technology products.
+- Analyze regional differences in profit margins.
+- Evaluate customer retention opportunities within the Consumer segment.
+- Use historical monthly sales patterns to support inventory planning.
+
+## Data Quality & Limitations
+
+- Exact duplicate removal assumes identical records were accidental duplicates.
+- 14 line items contain missing profit values.
+- 79 line items contain missing customer names.
+- 658 distinct order IDs appear on multiple order dates.
+- Sales records represent individual line items.
+- Negative-profit line items cannot automatically be classified as loss-making orders.
+- The original internship report uses the term orders for some line-item counts. The figures in this README reflect the corrected interpretation.
+
+## Repository Structure
+
+| Folder | Description |
 |---|---|
-| [Power BI dashboard](DASHBOARD/) | Download the PBIX and open it in Power BI Desktop to explore Executive Overview, Sales Analysis, and Product & Customer Insights. |
-| [Insights report](INSIGHTS%20REPORT/) | Read the original internship PDF. Its references to 51,271 orders and 12,538 loss-making orders refer to line items. See the counting notes below. |
-| [Source CSV and Excel workbook](DATASET/) | Compare the raw export with the prepared data. |
-| [MySQL setup](SQL%20QUERIES/setup.sql) · [Analysis queries](SQL%20QUERIES/queries.sql) | Review the schema and the queries for product, customer, regional, monthly and shipping analysis. |
+| [DASHBOARD](DASHBOARD/) | Sales and profitability dashboard PDF |
+| [DATASET](DATASET/) | Raw and cleaned datasets |
+| [SQL QUERIES](SQL%20QUERIES/) | Database setup and analytical queries |
+| [INSIGHTS REPORT](INSIGHTS%20REPORT/) | Original business insights report |
 
-The retail dataset came from Kaggle. The original listing and redistribution license have not been verified.
+## Skills Demonstrated
 
-## How to review the analysis
+- Data Cleaning
+- Exploratory Data Analysis
+- SQL Query Development
+- Data Aggregation
+- Business Intelligence
+- KPI Development
+- Data Visualization
+- Business Reporting
+- Analytical Thinking
+- Data Validation
 
-1. In Excel, check the source dates in day-first order, remove exact duplicate rows and convert sales values containing thousands separators to numbers. Keep unknown profit values blank.
-2. In MySQL Workbench, run the setup script in `SQL QUERIES/`. It creates `sales_db.sales_data`. Check that the table is empty before importing.
-3. Export the cleaned sheet as CSV. Match the 22 schema columns, including the English month name derived from `order_date` in `months`. Use `YYYY-MM-DD` dates and import missing values as SQL `NULL`.
-4. Select `sales_db` and run the analysis queries. For the subcategory comparison above, run the additional query below.
-5. To refresh the Power BI report, open **Transform data → Data source settings** and point the source to the corresponding file on your computer. Check the file path if you renamed the workbook.
+## Conclusion
 
-```sql
-SELECT category, sub_category,
-       ROUND(SUM(profit), 2) AS recorded_profit,
-       COUNT(*) - COUNT(profit) AS missing_profit_rows
-FROM sales_db.sales_data
-GROUP BY category, sub_category
-ORDER BY recorded_profit;
-```
+This project demonstrates how retail sales data can be used to evaluate business performance and identify profitability concerns.
 
-## How to interpret the counts
+One of the most significant findings was that a profitable product category can contain loss-making subcategories. This highlights the importance of analyzing business performance at multiple levels of detail.
 
-- The CSV contained 51,325 rows. Removing 54 exact repeats left 51,271 line items. This assumes identical rows were accidental duplicates.
-- Profit was missing on 14 lines. These lines contribute to sales but are excluded from the negative-profit percentage. Customer names were missing on 79 lines.
-- Of 25,029 distinct order IDs, 658 appeared on multiple order dates. An order can also contain several products. The 24.46% figure measures loss-making **line items**. An order-level loss rate requires a verified order identifier.
+---
+
+## Author
+
+**NIKHILSINGH RAJPUT**
+
+B.Tech Computer Science  
+Data Analytics | Data Science | Machine Learning
+
+[GitHub Profile](https://github.com/nikhilverse)
+
+[Project Repository](https://github.com/nikhilverse/global-sales-profitability-analysis)
