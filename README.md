@@ -15,7 +15,7 @@ Which markets generated the most sales, and where did those sales translate into
 | Line items after removing exact duplicates | 51,271 |
 | Line items with negative profit | 12,538 of 51,257 with known profit (24.46%) |
 
-Amounts use the source dataset’s units. I calculated these figures from the source CSV after removing exact duplicates. The workbook and dashboard may differ if they use other cleaning rules or filters.
+Amounts use the source dataset’s units. These figures were recalculated from the source CSV after removing exact duplicates. The workbook and dashboard may differ if they use other cleaning rules or filters.
 
 ## Where sales and profit diverged
 
@@ -31,14 +31,14 @@ Technology led both measures. Furniture outsold Office Supplies but earned about
 
 ## Project files
 
-| Local folder | Contents |
+| Resource | What to look for |
 |---|---|
-| `DATASET/` | Source CSV and Excel workbook used for data preparation |
-| `SQL QUERIES/` | MySQL table setup and queries for product, customer, regional, monthly and shipping analysis |
-| `DASHBOARD/` | Power BI report with three pages — Executive Overview, Sales Analysis, and Product & Customer Insights |
-| `INSIGHTS REPORT/` | Executive summary of the internship analysis |
+| [Power BI dashboard](DASHBOARD/) | Download the PBIX and open it in Power BI Desktop to explore Executive Overview, Sales Analysis, and Product & Customer Insights. |
+| [Insights report](INSIGHTS%20REPORT/) | Read the original internship PDF. Its references to 51,271 orders and 12,538 loss-making orders refer to line items. See the counting notes below. |
+| [Source CSV and Excel workbook](DATASET/) | Compare the raw export with the prepared data. |
+| [MySQL setup](SQL%20QUERIES/setup.sql) · [Analysis queries](SQL%20QUERIES/queries.sql) | Review the schema and the queries for product, customer, regional, monthly and shipping analysis. |
 
-The dataset came from Kaggle. The exact listing and redistribution license are unverified. The CSV, workbook, Power BI file and PDF are kept out of the public version. Running the full workflow requires local copies.
+The retail dataset came from Kaggle. The original listing and redistribution license have not been verified.
 
 ## How to review the analysis
 
@@ -46,7 +46,7 @@ The dataset came from Kaggle. The exact listing and redistribution license are u
 2. In MySQL Workbench, run the setup script in `SQL QUERIES/`. It creates `sales_db.sales_data`. Check that the table is empty before importing.
 3. Export the cleaned sheet as CSV. Match the 22 schema columns, including the English month name derived from `order_date` in `months`. Use `YYYY-MM-DD` dates and import missing values as SQL `NULL`.
 4. Select `sales_db` and run the analysis queries. For the subcategory comparison above, run the additional query below.
-5. With a local copy of the Power BI report, update the data source in Power BI Desktop and refresh the visuals.
+5. To refresh the Power BI report, open **Transform data → Data source settings** and point the source to the corresponding file on your computer. Check the file path if you renamed the workbook.
 
 ```sql
 SELECT category, sub_category,
