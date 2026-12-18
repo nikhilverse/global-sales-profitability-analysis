@@ -1,12 +1,7 @@
-# Dataset and embedded data
-*.csv
-*.xlsx
-*.pbix
-*.pdf
-
 # Temporary files
 ~$*
 *.tmp
+*.temp
 
 # System files
 .DS_Store
