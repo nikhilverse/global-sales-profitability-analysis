@@ -1,0 +1,18 @@
+# Dataset and embedded data
+*.csv
+*.xlsx
+*.pbix
+*.pdf
+
+# Temporary files
+~$*
+*.tmp
+
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment
+.env
+.vscode/
